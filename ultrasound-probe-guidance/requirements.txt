@@ -1,0 +1,10 @@
+torch
+torchvision
+numpy
+pandas
+pyarrow
+opencv-python-headless
+huggingface_hub
+gradio
+pyyaml
+matplotlib

@@ -1,0 +1,11 @@
+repo_id: nvidia/PhysicalAI-Robotics-Open-H-Embodiment
+folder: Ultrasound/balgrist/ultrabones_lerobot_dataset_full_3_synthetic_robot_2
+image_size: 64
+batch_size: 8
+epochs: 25
+lr: 0.0001
+seed: 0
+history: 4        # frames seen by the temporal model
+chunk: 4          # future actions it predicts
+stride: 5         # frames between history / chunk steps
+workers: 0
