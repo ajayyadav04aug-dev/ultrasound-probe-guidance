@@ -23,7 +23,36 @@ Credit: Yunke Ao, Luohong Wu, Philipp Fuernstahl (Ultrabones100k, arXiv:2502.037
 - Stop rule: refuse frames far from all training frames.
 
 ## Results
-Paste `results/table.md` here after training.
+Test set: 3 held-out scans (12 used for training, 3 for validation), one random seed.
+The target is the probe's motion over the next second.
+
+| Method | Translation error (mm) | Rotation error (deg) |
+|---|---|---|
+| Don't move | 25.34 | 3.13 |
+| Mean motion | 25.50 | 3.14 |
+| ResNet-18 baseline | 17.29 | 3.45 |
+| Temporal transformer | 19.79 | 3.34 |
+
+**Findings**
+- Compared with not moving, translation error is 32% lower for the ResNet-18
+  baseline and 22% lower for the temporal transformer.
+- Neither model improves rotation: error is about 10% higher for the baseline
+  and 7% higher for the temporal model.
+- The added complexity of the temporal model did not improve test translation.
+- Training loss kept falling while validation error stopped improving,
+  which suggests overfitting on this small dataset.
+
+**Sensitivity**
+An earlier run with a different rotation conversion gave 16.86 mm for the temporal
+model, against 19.79 mm here. Swings this large suggest the results are unstable,
+and several seeds are needed before ranking the two models.
+
+**Caveats**
+- Only 3 test scans and one seed.
+- Scans from the same cadaver may appear in both training and test.
+- Rotations are stored as Euler angles. Radians and "xyz" order are assumed,
+  as are metres for position.
+- The robot state is synthetic, and this is offline evaluation only.
 
 ## Limitations
 - Very small test set, so numbers will vary with the split. Try several seeds.
